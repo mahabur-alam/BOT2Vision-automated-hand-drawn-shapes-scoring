@@ -103,17 +103,53 @@ this small, grayscale, hand-drawn domain.
 
 ```
 .
-├── create dataset.ipynb        # Build dataset.csv index from image filenames
+├── create dataset.ipynb            # Build dataset.csv index from image filenames
+│
 ├── machine_learning/
-│   ├── SVM.ipynb, RandomForest.ipynb, XGBoost.ipynb, Gradient Boosting.ipynb, GB.ipynb
-│   ├── accuracy.ipynb          # Accuracy comparison
-│   └── model_outputs/          # Reports, plots, saved models per algorithm
-├── deep_learning/
-│   ├── CNN.ipynb, ResNet.ipynb, MobileNetV2.ipynb,
-│   │   EfficientNet.ipynb, EfficientNetV2.ipynb, Vision Transformer (ViT).ipynb
-│   └── model_outputs/          # Reports, training histories, plots per model
+│   ├── SVM.ipynb                   # Support Vector Machine (RBF) on HOG + Hu moments
+│   ├── SVM_demo.ipynb              # Lightweight SVM demo / scratch notebook
+│   ├── RandomForest.ipynb          # Random Forest classifier
+│   ├── XGBoost.ipynb               # XGBoost classifier
+│   ├── Gradient Boosting.ipynb     # Gradient Boosting (full)
+│   ├── GB.ipynb                    # Gradient Boosting (variant)
+│   ├── accuracy.ipynb              # Cross-model accuracy comparison
+│   └── model_outputs/              # One folder per algorithm:
+│       ├── SVM/                    #   classification_report.csv, confusion_matrix.png,
+│       ├── randomForest/           #   precision_recall_per_class.png, class_distribution.png,
+│       ├── XGBoost/                #   feature_importance.png, and (RF) random_forest_model.pkl
+│       └── Gradient Boosting(GB)/
+│
+├── deep_learning/                  # TensorFlow / Keras image classifiers (128×128, 30 epochs)
+│   ├── CNN.ipynb                   # Custom convolutional network
+│   ├── ResNet.ipynb                # ResNet
+│   ├── ResNet-Copy1.ipynb          # ResNet experiment variant
+│   ├── MobileNetV2.ipynb           # MobileNetV2
+│   ├── EfficientNet.ipynb          # EfficientNet
+│   ├── EfficientNetV2.ipynb        # EfficientNetV2
+│   ├── Vision Transformer (ViT).ipynb   # Vision Transformer (best model)
+│   ├── other.ipynb                 # Misc / scratch experiments
+│   └── model_outputs/              # One folder per model:
+│       ├── CNN/                    #   classification_report.csv,
+│       ├── resNet/                 #   training_history_*.{csv,json},
+│       ├── mobileNetV2/            #   accuracy_plot.png, loss_plot.png,
+│       ├── efficientnet/           #   confusion_matrix / precision_recall plots
+│       ├── efficientnetV2/
+│       └── visionTransformer/
+│
+├── .gitignore                      # Excludes Data/, dataset.csv, *.h5
 └── README.md
 ```
+
+**Conventions**
+
+- `machine_learning/` — classical models on hand-crafted features (HOG + Hu
+  moments + area); outputs include a saved model (`.pkl`) where applicable.
+- `deep_learning/` — end-to-end CNN/transformer classifiers; outputs include
+  training-history logs (`.csv`/`.json`) and accuracy/loss curves.
+- Every notebook writes its artifacts to a matching `model_outputs/<model>/`
+  folder, so results are reproducible and directly comparable across models.
+- Generated/large files (`Data/`, `dataset.csv`, `*.h5` weights) are
+  intentionally **not** tracked in git.
 
 ## Getting Started
 
