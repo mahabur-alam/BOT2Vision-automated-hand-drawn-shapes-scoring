@@ -102,42 +102,42 @@ this small, grayscale, hand-drawn domain.
 ## Repository Structure
 
 ```
-.
-├── create dataset.ipynb            # Build dataset.csv index from image filenames
+.                                        # Repo root
+├── create dataset.ipynb                 # Build dataset.csv index from image filenames
 │
-├── machine_learning/
-│   ├── SVM.ipynb                   # Support Vector Machine (RBF) on HOG + Hu moments
-│   ├── SVM_demo.ipynb              # Lightweight SVM demo / scratch notebook
-│   ├── RandomForest.ipynb          # Random Forest classifier
-│   ├── XGBoost.ipynb               # XGBoost classifier
-│   ├── Gradient Boosting.ipynb     # Gradient Boosting (full)
-│   ├── GB.ipynb                    # Gradient Boosting (variant)
-│   ├── accuracy.ipynb              # Cross-model accuracy comparison
-│   └── model_outputs/              # One folder per algorithm:
-│       ├── SVM/                    #   classification_report.csv, confusion_matrix.png,
-│       ├── randomForest/           #   precision_recall_per_class.png, class_distribution.png,
-│       ├── XGBoost/                #   feature_importance.png, and (RF) random_forest_model.pkl
-│       └── Gradient Boosting(GB)/
+├── machine_learning/                    # Classical ML on hand-crafted features (HOG + Hu moments + area)
+│   ├── SVM.ipynb                        # Support Vector Machine (RBF kernel)
+│   ├── SVM_demo.ipynb                   # Lightweight SVM demo / scratch notebook
+│   ├── RandomForest.ipynb               # Random Forest classifier
+│   ├── XGBoost.ipynb                    # XGBoost classifier
+│   ├── Gradient Boosting.ipynb          # Gradient Boosting (full run)
+│   ├── GB.ipynb                         # Gradient Boosting (variant)
+│   ├── accuracy.ipynb                   # Cross-model accuracy comparison
+│   └── model_outputs/                   # One subfolder per algorithm (artifacts below)
+│       ├── SVM/                         #   classification_report.csv, confusion_matrix.png
+│       ├── randomForest/                #   + precision_recall_per_class.png, class_distribution.png
+│       ├── XGBoost/                     #   + feature_importance.png
+│       └── Gradient Boosting(GB)/       #   (RF folder also saves random_forest_model.pkl)
 │
-├── deep_learning/                  # TensorFlow / Keras image classifiers (128×128, 30 epochs)
-│   ├── CNN.ipynb                   # Custom convolutional network
-│   ├── ResNet.ipynb                # ResNet
-│   ├── ResNet-Copy1.ipynb          # ResNet experiment variant
-│   ├── MobileNetV2.ipynb           # MobileNetV2
-│   ├── EfficientNet.ipynb          # EfficientNet
-│   ├── EfficientNetV2.ipynb        # EfficientNetV2
-│   ├── Vision Transformer (ViT).ipynb   # Vision Transformer (best model)
-│   ├── other.ipynb                 # Misc / scratch experiments
-│   └── model_outputs/              # One folder per model:
-│       ├── CNN/                    #   classification_report.csv,
-│       ├── resNet/                 #   training_history_*.{csv,json},
-│       ├── mobileNetV2/            #   accuracy_plot.png, loss_plot.png,
-│       ├── efficientnet/           #   confusion_matrix / precision_recall plots
-│       ├── efficientnetV2/
-│       └── visionTransformer/
+├── deep_learning/                       # TensorFlow / Keras image classifiers (128×128, 30 epochs)
+│   ├── CNN.ipynb                        # Custom convolutional network
+│   ├── ResNet.ipynb                     # ResNet
+│   ├── ResNet-Copy1.ipynb               # ResNet experiment variant
+│   ├── MobileNetV2.ipynb                # MobileNetV2
+│   ├── EfficientNet.ipynb               # EfficientNet
+│   ├── EfficientNetV2.ipynb             # EfficientNetV2
+│   ├── Vision Transformer (ViT).ipynb   # Vision Transformer (best model, ~0.98 accuracy)
+│   ├── other.ipynb                      # Misc / scratch experiments
+│   └── model_outputs/                   # One subfolder per model (artifacts below)
+│       ├── CNN/                         #   classification_report.csv
+│       ├── resNet/                      #   + training_history_*.{csv,json}
+│       ├── mobileNetV2/                 #   + accuracy_plot.png, loss_plot.png
+│       ├── efficientnet/                #   + confusion_matrix / precision_recall plots
+│       ├── efficientnetV2/              #   (same artifact set as above)
+│       └── visionTransformer/           #   (same artifact set as above)
 │
-├── .gitignore                      # Excludes Data/, dataset.csv, *.h5
-└── README.md
+├── .gitignore                           # Excludes Data/, dataset.csv, *.h5
+└── README.md                            # This file — project overview and documentation
 ```
 
 **Conventions**
